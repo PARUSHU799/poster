@@ -6,13 +6,15 @@
 <title>Love You SONAM ♥</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#050105;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:monospace}
-.poster{animation:sway 4s ease-in-out infinite;transform-origin:50% 0%}
-@keyframes sway{0%,100%{transform:rotate(-1deg) translateX(-5px)}50%{transform:rotate(1deg) translateX(5px)}}
-#art{font-size:clamp(6px,1.85vw,13px);line-height:1.02;white-space:pre;animation:reveal 3s steps(43) both}
+body{background:#08020a;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:monospace}
+.glow{position:fixed;width:80vmin;height:80vmin;background:radial-gradient(circle,rgba(255,45,150,.40),transparent 65%);filter:blur(30px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.poster{position:relative;animation:sway 4s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg) translateX(-6px)}50%{transform:rotate(1.2deg) translateX(6px)}}
+#art{font-size:clamp(8px,2.2vw,15px);line-height:1.05;white-space:pre;animation:reveal 3.5s steps(42) both}
 @keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.message{margin-top:14px;font-family:Arial,sans-serif;font-size:clamp(24px,6vw,44px);font-weight:800;color:#ff78c4;text-shadow:0 0 10px #ff2d96,0 0 28px #ff2d96;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.message{margin-top:18px;font-family:Arial,sans-serif;font-size:clamp(24px,6vw,44px);font-weight:800;color:#ff78c4;text-shadow:0 0 10px #ff2d96,0 0 28px #ff2d96;animation:pulseText 1.6s ease-in-out infinite}
+@keyframes pulseText{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .heart{position:fixed;bottom:-40px;color:#ff5cae;text-shadow:0 0 12px #ff2d96;animation:floatUp linear infinite;z-index:2}
 .heart:nth-child(1){left:8%;font-size:22px;animation-duration:6s}
 .heart:nth-child(2){left:20%;font-size:16px;animation-duration:8s;animation-delay:1s}
@@ -20,114 +22,109 @@ body{background:#050105;min-height:100vh;display:flex;flex-direction:column;alig
 .heart:nth-child(4){left:92%;font-size:18px;animation-duration:9s;animation-delay:2s}
 .heart:nth-child(5){left:65%;font-size:15px;animation-duration:6.5s;animation-delay:3s}
 .heart:nth-child(6){left:35%;font-size:19px;animation-duration:7.5s;animation-delay:2.5s}
-@keyframes floatUp{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-110vh);opacity:0}}
+@keyframes floatUp{from{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}to{transform:translateY(-110vh) rotate(12deg);opacity:0}}
 </style>
 </head>
 <body>
+<div class="glow"></div>
 <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
 <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+
 <div class="poster"><div id="art"></div></div>
 <div class="message">Love You SONAM ♥</div>
+
 <script>
-const ART=`                  ⢀⣀⢀⣤⣤⣀⡀
-               ⣠⣤⣣⣴⣶⣾⣿⣿⣿⣿⣷⣤⡂
-            ⣤⣴⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣄
-        ⣀⣠⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀
-       ⢲⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀
-       ⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦
-       ⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆
-       ⣼⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄  ⢀⣄⡀
-       ⠉⠉  ⠈⠛⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠿⠿⢟⣛⠛⣿⣿⣿⣿⣿⣿⡄ ⢻⡙⣧
-       ⢀⡠⠤⡀ ⠘⢿⣿⣿⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢫⣤ ⢈⣹⣿⣿⣿⣿⣿⣿⣿⣿⣿⡌⣿⣿⣿
-       ⠿⠳⠗ ⣠⣤⣤⣈⡙⢦⡈⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣾⣿⣿⡆
-       ⠈⠁ ⠈⠿⠿⠿⠟⣛⠲⠶⣄⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧
-          ⢀⣀ ⠈⠉⣻⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿
-       ⢠⡀⢀⣤⣽⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇
-       ⣿⣿⣿⣿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢻⣷
-       ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢟⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆
-       ⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣿⡿⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
- ⣀⣀⣀⣀⣀⣀⡴⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣿⣿⣟⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
-⢀⠈⢙⢿⠃⣠⠈⣆⠈⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠠
- ⠘⢻⡉⠳⠛⣲⠈⢳⡀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡽⠛⠻⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⡀⡿⠌⠁⡀ ⣀⡀ ⠙⠶ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⢭⣥⣖⣯⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⡀
-⡧  ⠁ ⠐ ⠁      ⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣤⡀
-⠁ ⠔ ⠘          ⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣯⣭⣭⡄⠆⣄⣦⣤⣞  ⢀⡀
-                  ⠙⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣛⣫⣟⣷⣾⣿⣛⣿⣥⣭⣭⣭⣤⣐⣒⣒⣢⣖⣬⣴⣦⣄
- ⡄                ⢠⡄ ⠙⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⠿⠿⣿⣛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣤⣄⡀
-⠔ ⠐⠂              ⢸⡁  ⢠⣤⣩⣘⣛⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣍⠻⣿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⡀⢀
-⠐⠖⠛          ⣀⣀ ⣀⣴⡏⠁⢠⣸⡦⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣛⣛⣿⣿⡿⢾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣤⣿⣿⣶⣶⣯⣥⣀⣤⣶⣶⣾⣿⣿⣿⣿⣿⣯⣴⣶⣾⣷⢰⣿⣦⡹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣾⣯⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⡛⠛⠻⢸⣿⢫⣿⣯⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣜⣿⣸⣿⡟⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢯⣿⣿⡿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣗⣿⣽⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣷⣾⣿⣽⣿⣭⣍⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⣭⣯⡽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿`.split("\n");
-const SHADES=`0000000000000000003323343
-0000000000000003334445665443
-0000000000003345555557888765444
-0000000033334456667788999988766543
-0000000334455667788889aaaaa998776543
-000000034455667767899aaaaa976555555643
-000000033456677878999987643345678776664
-000000034455567889aaa876554555555677776400354
-0000000430023356788aaa97655445655568998640444
-00000002322033334579bba9864330447689999863576
-000000033303454333469aa9997666677999aaa9965784
-0000000220234565533369aa99aaa9988999aaaa988676
-000000000033054755334799aaaaaa99899aaaaaa97996
-00000003323333456654357899aaaaaaabbbaaaaa99bc6
-0000000334455556665434679aa99999abbcbbbbaa98b
-000000034455666666643357aa977aaaabcccbbbba94
-000000033344555566643356788babbccccccbbbbaa5
-03543333344444556674332348abbccccbbbbbbbba94
-32443333334444556776556667877777679aabbbaa72
-054334333334445566666555432434557abccbbaa96
-36353032034044555555544322334569bcccccba997867
-400204030000004455555554565678abdddddcbaaaadcfeec4
-30303000000000034556666667789abcdddcbaaabbb9effedb6233320032
-0000000000000000005566666778899aaaa989abccbaadfdb9ba54558abacb85338ddd
-0300000000000000004504455677888766679bccccbabed6ab7ddfedcdffeffeddffffecdac9
-20330000000000000053003333333344468acbbbbbbadea6abdfffcefcfffffedffffffffffedb93
-233000000000034046535663344444457899aaaabbbcfdcb45578ecdeeeffffdfffffffffffffffb
-3333568f9bca999888a8763bb54455677888999abbceb66886cffebcefefffefffffffffffffffff
-336deccfeddeffffec9a974b8c95567888999aaabbcfc893ae5effccffffffffffffffffffffffff
-7cddddcefffffffffffecc579fc95899aaabaaaaa9eea76b68cfffdcffffffffffffffffffffffff
-effffffcffffffffffffecb38e835ababbbbbbaaaad786d7afffffddffffffffffffffffffffffff
-ffffffffffffffffffffffdc94b53acbcabbbbaa8edeefaaffffffedfffffffffffffeefffffffff
-effffffffffffffffffffffff66875649ecbbaaa9fffb8778fffffeeefffffffffffedeeffffffff
-fffffffffffffffffffffffffc69547c8dfecbbabfffffcfedffffeeffffffffffeedddeeeefffff
-ffffffffffffffffffffffffff99c544478dfcbbafd976dfffeffffefffffffffffdddddccffffff
-ffffffffffffffffffffffffffffbb756ed8ddcbaedcbe9cfefffffefffffffffffcdccccdffffff
-ffffffffffffffffffffffffffffe869df8bfea78aabfffceefffffffffffffffffecccccefeefff
-fffffffffffffffffffffffffffffcdffb76cfc9b9799abffdffffffffffffffffffbbcbdfcdffff
-ffffffffffffffffffffffffffffffffd9abcbecdd669bcefdefffffffefffffffefb9acdcbefffe
-ffffffffffffffffffffffffffffffffffffffffa99dfffffdefffffffffffffffedb98abbbfffee
-ffffffffffffffffffffffffffffffffffda9ffffb7867a6bcdffffffffffffffffdba88bbbdedee
-ffffffffffffffffffffffffffffffffffffdffffd7689acdadffffffffffffffffcba98abbcdded
-fffffffffffffffffffffffffffffffffffffbdd99866bfffbeffffffffffffffffcba987abcddcc
-ffffffffffffffffffffffffffffffffffffeae77658c6dfeceffffffffffffffffbaaa988bcbabb`.split("\n");
-let html="";
+const ART = `              ⠐⠋⠁
+
+⣿⣬⣭⠉
+⣿⣿⠃          ⣀⣰⣶⣶⣶⣤⡀⡀
+⣿⠏        ⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⡀
+⣿     ⢀⣠⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄
+⠇     ⢼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣤⡀
+⡇     ⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷
+⠁    ⢠⣾⣿⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇ ⢀⣤
+         ⠈⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠩⣽⣭⣿⣿⣿⣿⣆⣸⣾⡇
+      ⣴⣿⠟⣠⣬⣙⢿⣟⢿⣿⣿⣿⣿⣿⣿⣿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇
+      ⠙⠁⠈⠛⠛⣛⣟⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+      ⢀⡀ ⣦⣀⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠒⠂    ⣾⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
+    ⢠ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
+    ⢰⠆⢈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣯⣭⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
+    ⠈⡉⢧⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁
+    ⠘⠹⠂⠳⣀⠻⣿⣿⣿⣿⣿⣿⣿⣿⡿⣷⣋⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+     ⠄⠒ ⠉ ⠛⢻⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣤⣄
+    ⠐       ⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣥⣄⢤⣦⣶⢀⢀⡀
+              ⠙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣽⣿⣿⣿⣿⣶⣶⣶⣶⣬⣭⣧⣶⣶⣦⣀
+              ⡾  ⣙⣛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡛⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣄⡀⡀
+     ⡀    ⣀⣀⣀⣴⠏⢠⣷⣙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣷
+    ⢸⣶⣶⣾⣿⣿⣿⣿⣿⣿⣷⣾⣿⡇⣿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+    ⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣥⣿⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠯⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿`.split("\n");
+
+const SHADES = `00000000000000433
+
+4433
+443000000000023344433
+43000000003445556776444
+3000002334466677899987643
+30000034556677889aaa97665543
+3000003456677799987534666665
+30000334555689998655556667775045
+000000000234568aa8754455579975454
+0000003333433359a9975567899997577
+00000022245553369999a99889aaa9777
+0000002203345544799aaa999aaaaa8b7
+320000334445665457999999bbbaaa988
+0000303455666663469889aabbbbbaa4
+00003333445556633369abbccbbbbba4
+0000333344456665556887877aaaaa83
+000033333445566554333357abbba97
+00000330404455554444568bcccbaa9bcfc
+0000300000004566666789bcccbaabb9ffcc4333233
+000000000000004656778899988abcb9dd9ac978afecc97efc8
+00000000000000300344555468abbbbabb79deeddefefcfffeeedd932
+00000300005545445334444689aaaabddb656adcedfeedfffffffffd94
+00008bbabbbbba98788545778899aabf6777cfdbeeffefffffffffffff
+0000dcdfeefffeca779d67899aaaaabe968abeebffffffffffffffffff
+bdeefedfffffffffb59a46cabbbaa9a87c8ffffcffffffffffffffffff
+defffffffffffffffe975668caaaaaffe9afffedffffffffedefffffff
+cefffffffffffffffff69479bebaacfecacdffedeffffffddddeefffff
+defffffffffffffffffca7448aebacca7cfeffeeeefffffeccccefffff
+defffffffffffffffffffccfc6cd897abcfdfffeeeefffefcbbdddfffe
+defffffffffffffffffffbbdddc77bdfdffffeeefffeeb9bcbefede
+effffffffffffffffffffffffdcffc8cbbccefffeefffffda99baedded
+efffffffffffffffffffffffffcfff968bbaeffffffffffea98aacdddc
+effffffffffffffffffffffffffac8767ffbeffffefffffdaa87abcbbb
+effffffffffffffffffffffffffea6769fdceffffeeffffd999bbaaaba
+defffffffffffffffffffffffffa78c6ffccdeffffeeffffa989aaabaa
+efffffffffffffffffffffffffffee7dffbcdefffeeeffffd988899a9a
+effffffffffffffffffffffffffbba7bb9accdefeeeeefffb887779b79`.split("\n");
+
+let html = "";
 ART.forEach((row,y)=>{
- [...row].forEach((ch,x)=>{
-  if(ch===" "){html+=" ";return;}
-  const level=parseInt((SHADES[y]||"")[x]||"8",16);
-  const light=14+Math.pow(level/15,1.25)*82;
-  const sat=95-level*3;
-  html+=`<span style="color:hsl(330,${sat}%,${light}%);text-shadow:0 0 4px rgba(255,45,150,.45)">${ch}</span>`;
- });
- html+="\n";
+  [...row].forEach((ch,x)=>{
+    if(ch===" "){ html+=" "; return; }
+    const level = parseInt((SHADES[y]||"")[x] || "8", 16);
+    const light = 18 + level * 5; // dark shade = dark pink, bright = near white
+    html += `<span style="color:hsl(330,90%,${light}%);text-shadow:0 0 5px rgba(255,45,150,.55)">${ch}</span>`;
+  });
+  html += "\n";
 });
-document.getElementById("art").innerHTML=html;
+document.getElementById("art").innerHTML = html;
 </script>
 </body>
 </html>
