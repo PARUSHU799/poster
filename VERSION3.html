@@ -1,32 +1,67 @@
-import math
-import time
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love You SONAM ♥</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08020a;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:monospace}
+.glow{position:fixed;width:80vmin;height:80vmin;background:radial-gradient(circle,rgba(255,45,150,.40),transparent 65%);filter:blur(30px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.poster{position:relative;animation:sway 4s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg) translateX(-6px)}50%{transform:rotate(1.2deg) translateX(6px)}}
+#art{font-size:clamp(8px,2.2vw,15px);line-height:1.05;white-space:pre;animation:reveal 3.5s steps(42) both}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.message{margin-top:18px;font-family:Arial,sans-serif;font-size:clamp(24px,6vw,44px);font-weight:800;color:#ff78c4;text-shadow:0 0 10px #ff2d96,0 0 28px #ff2d96;animation:pulseText 1.6s ease-in-out infinite}
+@keyframes pulseText{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.heart{position:fixed;bottom:-40px;color:#ff5cae;text-shadow:0 0 12px #ff2d96;animation:floatUp linear infinite;z-index:2}
+.heart:nth-child(1){left:8%;font-size:22px;animation-duration:6s}
+.heart:nth-child(2){left:20%;font-size:16px;animation-duration:8s;animation-delay:1s}
+.heart:nth-child(3){left:82%;font-size:26px;animation-duration:7s;animation-delay:.5s}
+.heart:nth-child(4){left:92%;font-size:18px;animation-duration:9s;animation-delay:2s}
+.heart:nth-child(5){left:65%;font-size:15px;animation-duration:6.5s;animation-delay:3s}
+.heart:nth-child(6){left:35%;font-size:19px;animation-duration:7.5s;animation-delay:2.5s}
+@keyframes floatUp{from{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}to{transform:translateY(-110vh) rotate(12deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+<span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
 
-ART = """              ⠐⠋⠁
+<div class="poster"><div id="art"></div></div>
+<div class="message">Love You SONAM ♥</div>
+
+<script>
+const ART = `              ⠐⠋⠁
 
 ⣿⣬⣭⠉
 ⣿⣿⠃          ⣀⣰⣶⣶⣶⣤⡀⡀
-⣿⣿⠃          ⣀⣰⣶⣶⣶⣤⡀⡀
-⣿⠏        ⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⡀
+⣿⠏        ⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⡀
 ⣿     ⢀⣠⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄
 ⠇     ⢼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣤⡀
 ⡇     ⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷
 ⠁    ⢠⣾⣿⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇ ⢀⣤
          ⠈⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠩⣽⣭⣿⣿⣿⣿⣆⣸⣾⡇
-      ⣴⣿⠟⣠⣬⣙⢿⣟⢿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇
+      ⣴⣿⠟⣠⣬⣙⢿⣟⢿⣿⣿⣿⣿⣿⣿⣿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇
       ⠙⠁⠈⠛⠛⣛⣟⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
       ⢀⡀ ⣦⣀⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⠒⠂    ⣾⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
-    ⢠ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
+    ⢠ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
     ⢰⠆⢈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣯⣭⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
     ⠈⡉⢧⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁
-    ⠘⠹⠂⠳⣀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-     ⠄⠒ ⠉ ⠛⢻⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣤⣄
-    ⠐       ⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣥⣄⢤⣦⣶⢀⢀⡀
+    ⠘⠹⠂⠳⣀⠻⣿⣿⣿⣿⣿⣿⣿⣿⡿⣷⣋⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+     ⠄⠒ ⠉ ⠛⢻⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣤⣄
+    ⠐       ⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣥⣄⢤⣦⣶⢀⢀⡀
               ⠙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣽⣿⣿⣿⣿⣶⣶⣶⣶⣬⣭⣧⣶⣶⣦⣀
               ⡾  ⣙⣛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡛⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣄⡀⡀
      ⡀    ⣀⣀⣀⣴⠏⢠⣷⣙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣷
     ⢸⣶⣶⣾⣿⣿⣿⣿⣿⣿⣷⣾⣿⡇⣿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
     ⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣥⣿⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠯⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
@@ -38,11 +73,9 @@ ART = """              ⠐⠋⠁
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
-⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿""".splitlines()
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿`.split("\n");
 
-SHADES = """00000000000000433
+const SHADES = `00000000000000433
 
 4433
 443000000000023344433
@@ -73,53 +106,25 @@ cefffffffffffffffff69479bebaacfecacdffedeffffffddddeefffff
 defffffffffffffffffca7448aebacca7cfeffeeeefffffeccccefffff
 defffffffffffffffffffccfc6cd897abcfdfffeeeefffefcbbdddfffe
 defffffffffffffffffffbbdddc77bdfdffffeeefffeeb9bcbefede
-effffffffffffffffffffffdcffc8cbbccefffeefffffda99baedded
-efffffffffffffffffffffffcfff968bbaeffffffffffea98aacdddc
-effffffffffffffffffffffffac8767ffbeffffefffffdaa87abcbbb
-effffffffffffffffffffffffea6769fdceffffeeffffd999bbaaaba
+effffffffffffffffffffffffdcffc8cbbccefffeefffffda99baedded
+efffffffffffffffffffffffffcfff968bbaeffffffffffea98aacdddc
+effffffffffffffffffffffffffac8767ffbeffffefffffdaa87abcbbb
+effffffffffffffffffffffffffea6769fdceffffeeffffd999bbaaaba
 defffffffffffffffffffffffffa78c6ffccdeffffeeffffa989aaabaa
-efffffffffffffffffffffffffee7dffbcdefffeeeffffd988899a9a
-effffffffffffffffffffffffbba7bb9accdefeeeeefffb887779b79""".splitlines()
+efffffffffffffffffffffffffffee7dffbcdefffeeeffffd988899a9a
+effffffffffffffffffffffffffbba7bb9accdefeeeeefffb887779b79`.split("\n");
 
-MESSAGE = "Love You SONAM ♥"
-GREY = [232,234,236,238,240,242,244,246,247,248,249,250,251,252,254,255]
-PINK = [205,206,212,213,218,219]
-
-def frame(t, slow=False):
-    sway = round(math.sin(t * 0.7) * 2)
-    hearts = {}
-    for i in range(7):
-        hx = 4 + i * 9 + round(math.sin(t + i) * 2)
-        hy = int((t * 2 + i * 6) % len(ART))
-        hearts[(hy, hx)] = "♥"
-    print("\033[H", end="")
-    for y, row in enumerate(ART):
-        hair = round(math.sin(t * 1.4 + y * 0.35)) if y < 18 else 0
-        print(" " * max(0, 3 + sway + hair), end="")
-        shade = SHADES[y] if y < len(SHADES) else ""
-        for x, ch in enumerate(row):
-            if (y, x) in hearts:
-                print("\033[38;5;213m♥\033[0m", end="", flush=slow)
-            elif ch == " ":
-                print(" ", end="", flush=slow)
-            else:
-                level = int(shade[x], 16) if x < len(shade) else 8
-                glow = (x + y + int(t * 4)) % 23 == 0
-                colour = PINK[int(t * 2) % len(PINK)] if glow else GREY[level]
-                print(f"\033[38;5;{colour}m{ch}\033[0m", end="", flush=slow)
-            if slow:
-                time.sleep(0.0015)
-        print()
-    print()
-    print(" " * 18 + f"\033[38;5;213m{MESSAGE}\033[0m")
-
-print("\033[2J\033[H\033[?25l", end="")
-try:
-    frame(0, slow=True)
-    time.sleep(0.6)
-    start = time.time()
-    while True:
-        frame(time.time() - start)
-        time.sleep(0.12)
-except KeyboardInterrupt:
-    print("\033[?25h\033[0m")
+let html = "";
+ART.forEach((row,y)=>{
+  [...row].forEach((ch,x)=>{
+    if(ch===" "){ html+=" "; return; }
+    const level = parseInt((SHADES[y]||"")[x] || "8", 16);
+    const light = 18 + level * 5; // dark shade = dark pink, bright = near white
+    html += `<span style="color:hsl(330,90%,${light}%);text-shadow:0 0 5px rgba(255,45,150,.55)">${ch}</span>`;
+  });
+  html += "\n";
+});
+document.getElementById("art").innerHTML = html;
+</script>
+</body>
+</html>
